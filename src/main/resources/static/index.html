@@ -1,0 +1,458 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerPath - Career Recommender</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a class="brand" href="#" onclick="showPage('loginPage')">
+        <span class="brand-icon">C</span>
+        CareerPath
+    </a>
+
+    <nav id="mainNav" class="nav-links hidden">
+        <button onclick="showPage('dashboardPage')">Dashboard</button>
+        <button onclick="showPage('suggestionPage')">My Skills</button>
+        <button onclick="showPage('recommendationsPage')">Careers</button>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </nav>
+</header>
+
+<main class="container">
+
+    <!-- LOGIN PAGE -->
+    <section id="loginPage" class="auth-screen">
+
+        <div class="auth-brand">
+            <div class="brand-logo">C<span>P</span></div>
+            <div>
+                <h2>Career<span>Path</span></h2>
+                <p>YOUR CAREER JOURNEY</p>
+            </div>
+        </div>
+
+        <!-- LOGIN HERO SECTION -->
+        <div class="auth-hero">
+            <div class="hero-content">
+
+                <span class="hero-tag">YOUR FUTURE STARTS HERE</span>
+
+                <h2>
+                    Discover Your
+                    <span>Career Path.</span>
+                </h2>
+
+                <h3>Learn. Explore. Achieve.</h3>
+
+
+                <div class="hero-bottom-text">
+                    YOUR SKILLS. YOUR FUTURE.
+                </div>
+
+            </div>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <div class="auth-form-area">
+            <div class="auth-box">
+
+                <h1>Welcome <span>Back!</span></h1>
+
+                <p class="auth-description">
+                    Login to <strong>CareerPath</strong> and continue your career journey.
+                </p>
+
+                <button type="button" class="google-btn" id="googleLoginBtn">
+                    <span class="google-icon">G</span>
+                    Continue with Google
+                </button>
+
+                <div class="auth-divider">
+                    <span>OR CONTINUE WITH EMAIL</span>
+                </div>
+
+                <form id="loginForm">
+
+                    <label for="loginEmail">Email Address</label>
+                    <input
+                            type="email"
+                            id="loginEmail"
+                            placeholder="Enter your email"
+                            required
+                    >
+
+                    <label for="loginPassword">Password</label>
+                    <input
+                            type="password"
+                            id="loginPassword"
+                            placeholder="Enter your password"
+                            required
+                    >
+
+                    <button type="submit" class="auth-submit">
+                        Sign In <span>→</span>
+                    </button>
+
+                    <p id="loginMessage" class="message"></p>
+
+                </form>
+
+                <p class="auth-switch">
+                    Don't have an account?
+                    <button
+                            type="button"
+                            class="auth-link"
+                            onclick="showPage('signupPage')">
+                        Sign Up
+                    </button>
+                </p>
+
+                <p class="auth-terms">
+                    By continuing, you agree to our
+                    <a href="#">Terms of Service</a> and
+                    <a href="#">Privacy Policy</a>.
+                </p>
+
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- SIGNUP PAGE -->
+    <section id="signupPage" class="auth-screen hidden">
+
+        <div class="auth-brand">
+            <div class="brand-logo">C<span>P</span></div>
+            <div>
+                <h2>Career<span>Path</span></h2>
+                <p>YOUR CAREER JOURNEY</p>
+            </div>
+        </div>
+
+        <!-- SIGNUP HERO SECTION -->
+        <div class="auth-hero">
+            <div class="hero-content">
+
+                <span class="hero-tag">START YOUR JOURNEY TODAY</span>
+
+                <h2>
+                    Build Your
+                    <span>Career Future.</span>
+                </h2>
+
+                <h3>Learn. Grow. Succeed.</h3>
+
+                <div class="hero-bottom-text">
+                    START TODAY. SHAPE TOMORROW.
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SIGNUP FORM -->
+        <div class="auth-form-area">
+            <div class="auth-box signup-box">
+
+                <h1>Join <span>CareerPath!</span></h1>
+
+                <p class="auth-description">
+                    Create your account and start exploring your career opportunities.
+                </p>
+
+                <button type="button" class="google-btn" id="googleSignupBtn">
+                    <span class="google-icon">G</span>
+                    Continue with Google
+                </button>
+
+                <div class="auth-divider">
+                    <span>OR SIGN UP WITH EMAIL</span>
+                </div>
+
+                <form id="signupForm">
+
+                    <label for="signupName">Full Name</label>
+                    <input
+                            type="text"
+                            id="signupName"
+                            placeholder="Enter your full name"
+                            required
+                    >
+
+                    <label for="signupEmail">Email Address</label>
+                    <input
+                            type="email"
+                            id="signupEmail"
+                            placeholder="Enter your email"
+                            required
+                    >
+
+                    <label for="signupPassword">Password</label>
+                    <input
+                            type="password"
+                            id="signupPassword"
+                            placeholder="Create a password (minimum 6 characters)"
+                            minlength="6"
+                            required
+                    >
+
+                    <button type="submit" class="auth-submit">
+                        Create Account <span>→</span>
+                    </button>
+
+                    <p id="signupMessage" class="message"></p>
+
+                </form>
+
+                <p class="auth-switch">
+                    Already have an account?
+                    <button
+                            type="button"
+                            class="auth-link"
+                            onclick="showPage('loginPage')">
+                        Sign In
+                    </button>
+                </p>
+
+                <p class="auth-terms">
+                    By continuing, you agree to our
+                    <a href="#">Terms of Service</a> and
+                    <a href="#">Privacy Policy</a>.
+                </p>
+
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- DASHBOARD -->
+    <section id="dashboardPage" class="page hidden">
+
+        <div class="welcome-row">
+            <div>
+                <span class="eyebrow">OVERVIEW</span>
+                <h1 id="dashboardGreeting">Welcome to CareerPath</h1>
+                <p class="muted">Here is an overview of your career profile.</p>
+            </div>
+
+            <button
+                    class="primary-btn"
+                    onclick="showPage('suggestionPage')">
+                Update my skills
+            </button>
+        </div>
+
+        <div class="stats-grid">
+
+            <article class="stat-card">
+                <span class="stat-label">My skills</span>
+                <strong id="dashboardSkillCount">—</strong>
+                <span class="stat-note">Skills in your profile</span>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-label">Career matches</span>
+                <strong id="dashboardCareerCount">—</strong>
+                <span class="stat-note">Recommendations available</span>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-label">Profile</span>
+                <strong id="dashboardProfileStatus">Active</strong>
+                <span class="stat-note">Your career profile</span>
+            </article>
+
+        </div>
+
+        <div class="content-grid">
+
+            <section class="panel">
+                <div class="section-heading">
+                    <div>
+                        <h2>My skills</h2>
+                        <p class="muted">Your saved skills and proficiency levels.</p>
+                    </div>
+
+                    <button
+                            class="text-btn"
+                            onclick="showPage('suggestionPage')">
+                        Edit
+                    </button>
+                </div>
+
+                <div id="dashboardSkills" class="chip-list">
+                    <p class="muted">Loading your skills...</p>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="section-heading">
+                    <div>
+                        <h2>Career recommendations</h2>
+                        <p class="muted">Career paths based on your skills.</p>
+                    </div>
+
+                    <button
+                            class="text-btn"
+                            onclick="showPage('recommendationsPage')">
+                        View all
+                    </button>
+                </div>
+
+                <div id="dashboardRecommendations">
+                    <p class="muted">Loading recommendations...</p>
+                </div>
+            </section>
+
+        </div>
+
+    </section>
+
+
+    <!-- RECOMMENDATIONS -->
+    <section id="recommendationsPage" class="page hidden">
+
+        <div class="page-heading">
+            <span class="eyebrow">CAREER EXPLORER</span>
+            <h1>Your career recommendations</h1>
+            <p>Explore career paths based on your current skills.</p>
+        </div>
+
+        <div id="recommendationsContainer" class="recommendation-grid">
+            <p class="muted">Loading recommendations...</p>
+        </div>
+
+        <p id="recommendationsMessage" class="message"></p>
+
+    </section>
+
+
+    <!-- MY SKILLS PAGE -->
+    <section id="suggestionPage" class="page hidden">
+
+        <div class="page-heading">
+            <span class="eyebrow">BUILD YOUR PROFILE</span>
+            <h1>Select Your Skills</h1>
+            <p>
+                Choose the skills you already know and select your proficiency level.
+                Your selections will help us recommend suitable career paths.
+            </p>
+        </div>
+
+        <div class="panel">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Available Skills</h2>
+                    <p class="muted">
+                        Select your skills and update your proficiency.
+                    </p>
+                </div>
+
+                <span id="selectedSkillCount" class="muted">
+                    0 selected
+                </span>
+            </div>
+
+            <div id="skillsContainer" class="skills-grid">
+                <p class="muted">Loading skills...</p>
+            </div>
+
+            <div class="skills-footer">
+                <p id="skillsMessage" class="message"></p>
+
+                <button
+                        type="button"
+                        id="saveSkillsBtn"
+                        class="primary-btn"
+                        onclick="saveSelectedSkills()">
+                    Save my skills
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SKILL GAP -->
+    <section id="skillGapPage" class="page hidden">
+
+        <div class="page-heading">
+            <span class="eyebrow">CAREER DEVELOPMENT</span>
+            <h1>Skill-gap analysis</h1>
+            <p>Understand which skills you may need to develop for this career.</p>
+        </div>
+
+        <div class="panel">
+
+            <div class="section-heading">
+                <div>
+                    <h2 id="skillGapCareerTitle">Selected career</h2>
+                    <p class="muted">Compare your current level with the required level.</p>
+                </div>
+
+                <button
+                        class="secondary-btn"
+                        onclick="showPage('recommendationsPage')">
+                    Back to careers
+                </button>
+            </div>
+
+            <div id="skillGapContainer">
+                <p class="muted">Loading skill-gap analysis...</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RESOURCES -->
+    <section id="resourcesPage" class="page hidden">
+
+        <div class="page-heading">
+            <span class="eyebrow">KEEP LEARNING</span>
+            <h1>Learning resources</h1>
+            <p>Explore resources related to the skills you want to improve.</p>
+        </div>
+
+        <div class="panel">
+
+            <div class="section-heading">
+                <div>
+                    <h2 id="resourcesCareerTitle">Recommended resources</h2>
+                    <p class="muted">Resources for your selected career path.</p>
+                </div>
+
+                <button
+                        class="secondary-btn"
+                        onclick="showPage('skillGapPage')">
+                    Back to skill gap
+                </button>
+            </div>
+
+            <div id="resourcesContainer" class="resources-list">
+                <p class="muted">Loading resources...</p>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>© 2026 CareerPath. Plan your skills. Explore your future.</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
